@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8ff">
+
+    <title>Login - ProductLens.AI</title>
+
+    <!-- FONT UTAMA: PLUS JAKARTA SANS (SAMA DENGAN LANDING PAGE) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/auth.css">
+
+    <style>
+        /* =========================================
+           PRODUCTLENS.AI - LOGIN LOGO ANIMATION
+        ========================================= */
+
+        .auth-brand-icon {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transform-origin: center;
+
+            animation:
+                authLogoFloat 4.2s ease-in-out infinite,
+                authLogoGlow 4.2s ease-in-out infinite;
+
+            transition:
+                transform .35s ease,
+                filter .35s ease;
+        }
+
+        .auth-brand-icon svg {
+            position: relative;
+            z-index: 2;
+            width: 25px;
+            height: 25px;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .auth-brand-icon::after {
+            content: "";
+
+            position: absolute;
+            z-index: 1;
+
+            top: -45%;
+            left: -125%;
+
+            width: 60%;
+            height: 190%;
+
+            background: linear-gradient(
+                110deg,
+                transparent 0%,
+                rgba(255, 255, 255, .08) 35%,
+                rgba(255, 255, 255, .55) 50%,
+                rgba(255, 255, 255, .08) 65%,
+                transparent 100%
+            );
+
+            transform: rotate(18deg);
+            pointer-events: none;
+
+            animation: authLogoShine 5.8s ease-in-out infinite;
+        }
+
+        @keyframes authLogoFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-3px) scale(1.025);
+            }
+        }
+
+        @keyframes authLogoGlow {
+            0%, 100% {
+                box-shadow: 0 7px 18px rgba(37, 99, 235, .20);
+            }
+
+            50% {
+                box-shadow:
+                    0 10px 25px rgba(37, 99, 235, .38),
+                    0 0 12px rgba(59, 130, 246, .14);
+            }
+        }
+
+        @keyframes authLogoShine {
+            0%, 60% {
+                left: -125%;
+            }
+
+            80%, 100% {
+                left: 150%;
+            }
+        }
+
+        .auth-brand:hover .auth-brand-icon {
+            animation: authLogoGlow 2s ease-in-out infinite;
+            transform: translateY(-2px) rotate(-5deg) scale(1.06);
+            filter: brightness(1.08);
+        }
+
+        .auth-brand:hover .auth-brand-icon svg {
+            transform: scale(1.08);
+        }
+
+        .auth-brand-name {
+            transition: color .3s ease;
+        }
+
+        .auth-brand:hover .auth-brand-name {
+            color: #2563eb;
+        }
+
+
+        /* =========================================
+           PASSWORD VISIBILITY ICON
+        ========================================= */
+
+        .toggle-password {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+
+            padding: 0;
+
+            border: none;
+            border-radius: 8px;
+
+            background: transparent;
+            color: #64748b;
+
+            cursor: pointer;
+
+            transition:
+                color .2s ease,
+                background .2s ease;
+        }
+
+        .toggle-password:hover {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .toggle-password:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .toggle-password svg[hidden] {
+            display: none !important;
+        }
+
+
+        /* =========================================
+           REDUCED MOTION
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            .auth-brand-icon,
+            .auth-brand-icon::after {
+                animation: none !important;
+            }
+
+            .auth-brand:hover .auth-brand-icon {
+                transform: none;
+            }
+
+            .auth-brand-icon svg {
+                transition: none;
+            }
+        }
+
+
+
+        /* =========================================
+           SISTEM TIPOGRAFI PRODUCTLENS.AI
+           Disamakan dengan landing.html
+           (hanya font dan ketebalan huruf)
+        ========================================= */
+
+        :root {
+            --font-main: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+        }
+
+        html,
+        body,
+        body * {
+            font-family: var(--font-main);
+        }
+
+        body {
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        /* Judul utama dan judul form */
+        h1,
+        h2 {
+            font-weight: 800 !important;
+            letter-spacing: -0.035em;
+        }
+
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700 !important;
+            letter-spacing: -0.02em;
+        }
+
+        /* Deskripsi dan teks biasa */
+        p,
+        li,
+        .auth-visual-content p,
+        .auth-heading p,
+        .auth-benefit span,
+        .auth-switch,
+        .auth-security-note {
+            font-weight: 500 !important;
+        }
+
+        /* Logo ProductLens.AI */
+        .auth-brand-name {
+            font-weight: 800 !important;
+            letter-spacing: -0.7px;
+        }
+
+        .auth-brand-tagline {
+            font-weight: 700 !important;
+            letter-spacing: 0.6px;
+        }
+
+        /* Label kecil dan label form */
+        .eyebrow,
+        .small-label,
+        .form-label {
+            font-weight: 700 !important;
+        }
+
+        /* Tombol dan tautan */
+        .auth-submit {
+            font-weight: 800 !important;
+            letter-spacing: -0.01em;
+        }
+
+        .auth-back,
+        .auth-switch a {
+            font-weight: 700 !important;
+        }
+
+        /* Input dan placeholder */
+        .form-input {
+            font-family: var(--font-main);
+            font-weight: 500 !important;
+        }
+
+        .form-input::placeholder {
+            font-family: var(--font-main);
+            font-weight: 500 !important;
+        }
+
+        /* Opsi ingat akun dan pesan validasi */
+        .remember-option {
+            font-weight: 600 !important;
+        }
+
+        .auth-message {
+            font-weight: 600 !important;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         LOGO UTAMA PRODUCTLENS.AI
+    ========================================== -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="position:absolute;width:0;height:0;overflow:hidden"
+         aria-hidden="true">
+
+        <symbol id="productlens-main-logo" viewBox="0 0 24 24">
+
+            <!-- Bentuk mata -->
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+
+            <!-- Titik fokus -->
+            <circle cx="12" cy="12" r="3"/>
+
+            <!-- Garis pemindai -->
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+
+        </symbol>
+
+    </svg>
+
+
+    <main class="auth-page">
+
+        <div class="auth-container">
+
+
+            <!-- =====================================
+                 PANEL KIRI
+            ====================================== -->
+
+            <section class="auth-visual">
+
+                <a href="landing.html" class="auth-brand">
+
+                    <div class="auth-brand-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <use href="#productlens-main-logo"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <div class="auth-brand-name">
+                            ProductLens.AI
+                        </div>
+
+                        <div class="auth-brand-tagline">
+                            AI PRODUCT RECOGNITION
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <div class="auth-visual-content">
+
+                    <span class="eyebrow">
+                        ✦ SMART PRODUCT ASSISTANT
+                    </span>
+
+                    <h1>
+                        Kenali Produk.
+                        Temukan Informasi.
+                        Lebih Mudah.
+                    </h1>
+
+                    <p>
+                        Masuk ke akun ProductLens.AI dan gunakan
+                        teknologi kecerdasan buatan untuk membantu
+                        mengenali serta memahami produk sehari-hari.
+                    </p>
+
+                </div>
+
+
+                <div class="auth-benefits">
+
+                    <div class="auth-benefit">
+
+                        <div class="auth-benefit-icon">⌕</div>
+
+                        <span>
+                            Identifikasi produk melalui gambar
+                        </span>
+
+                    </div>
+
+
+                    <div class="auth-benefit">
+
+                        <div class="auth-benefit-icon">✦</div>
+
+                        <span>
+                            Asisten chatbot berbasis AI
+                        </span>
+
+                    </div>
+
+
+                    <div class="auth-benefit">
+
+                        <div class="auth-benefit-icon">◷</div>
+
+                        <span>
+                            Riwayat analisis produk
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 PANEL KANAN
+            ====================================== -->
+
+            <section class="auth-form-panel">
+
+                <a href="landing.html" class="auth-back">
+
+                    <span>←</span>
+
+                    Kembali ke halaman utama
+
+                </a>
+
+
+                <div class="auth-heading">
+
+                    <span class="small-label">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>Selamat Datang!</h2>
+
+                    <p>
+                        Silakan masukkan informasi akun untuk
+                        melanjutkan ke ProductLens.AI.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================
+                     FORM LOGIN
+                ================================== -->
+
+                <form class="auth-form" id="loginForm">
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="email">
+                            Alamat Email
+                        </label>
+
+                        <input
+                            class="form-input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="contoh@email.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                class="form-input password-input"
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <!-- IKON MATA -->
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Tampilkan password"
+                                aria-pressed="false"
+                                title="Tampilkan password"
+                            >
+
+                                <!-- Mata terbuka -->
+
+                                <svg
+                                    class="eye-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+
+                                    <circle cx="12" cy="12" r="3"/>
+
+                                </svg>
+
+
+                                <!-- Mata dicoret -->
+
+                                <svg
+                                    class="eye-off-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    hidden
+                                >
+
+                                    <path d="M3 3l18 18"/>
+
+                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+
+                                    <path d="M9.9 5.2A11.5 11.5 0 0 1 12 5c6.4 0 10 7 10 7a17.2 17.2 0 0 1-3.1 3.8"/>
+
+                                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.8 10.8 0 0 0 4.1-.8"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- REMEMBER ME -->
+
+                    <div class="auth-options">
+
+                        <label class="remember-option">
+
+                            <input type="checkbox" id="rememberMe">
+
+                            <span>Ingat saya</span>
+
+                        </label>
+
+                    </div>
+
+
+
+                    <!-- PESAN LOGIN -->
+
+                    <div
+                        class="auth-message"
+                        id="loginMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+
+
+                    <!-- TOMBOL LOGIN -->
+
+                    <button type="submit" class="auth-submit">
+
+                        Masuk ke Akun
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- PINDAH KE REGISTER -->
+
+                <div class="auth-switch">
+
+                    Belum memiliki akun?
+
+                    <a href="register.html">
+                        Daftar sekarang
+                    </a>
+
+                </div>
+
+
+
+                <!-- CATATAN KEAMANAN -->
+
+                <div class="auth-security-note">
+
+                    <span>●</span>
+
+                    Akses akun ProductLens.AI
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        // =================================================
+        // PRODUCTLENS.AI - LOGIN SYSTEM
+        // Backend: FastAPI + PostgreSQL
+        // =================================================
+
+        const API_BASE_URL = "http://127.0.0.1:8000";
+
+
+        // =================================================
+        // 1. TOGGLE PASSWORD DENGAN IKON MATA
+        // =================================================
+
+        const togglePasswordButton =
+            document.getElementById("togglePassword");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const eyeIcon =
+            togglePasswordButton.querySelector(".eye-icon");
+
+        const eyeOffIcon =
+            togglePasswordButton.querySelector(".eye-off-icon");
+
+
+        togglePasswordButton.addEventListener("click", function () {
+
+            const passwordIsHidden =
+                passwordInput.type === "password";
+
+            if (passwordIsHidden) {
+
+                // Menampilkan password
+                passwordInput.type = "text";
+
+                // Menampilkan ikon mata dicoret
+                eyeIcon.hidden = true;
+                eyeOffIcon.hidden = false;
+
+                togglePasswordButton.setAttribute(
+                    "aria-label",
+                    "Sembunyikan password"
+                );
+
+                togglePasswordButton.setAttribute(
+                    "title",
+                    "Sembunyikan password"
+                );
+
+                togglePasswordButton.setAttribute(
+                    "aria-pressed",
+                    "true"
+                );
+
+            } else {
+
+                // Menyembunyikan password
+                passwordInput.type = "password";
+
+                // Mengembalikan ikon mata terbuka
+                eyeIcon.hidden = false;
+                eyeOffIcon.hidden = true;
+
+                togglePasswordButton.setAttribute(
+                    "aria-label",
+                    "Tampilkan password"
+                );
+
+                togglePasswordButton.setAttribute(
+                    "title",
+                    "Tampilkan password"
+                );
+
+                togglePasswordButton.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+            }
+
+        });
+
+
+
+        // =================================================
+        // 2. ELEMENT LOGIN
+        // =================================================
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        const emailInput =
+            document.getElementById("email");
+
+        const rememberMeInput =
+            document.getElementById("rememberMe");
+
+        const submitButton =
+            loginForm.querySelector(".auth-submit");
+
+
+
+        // =================================================
+        // 3. FUNGSI MENAMPILKAN PESAN
+        // =================================================
+
+        function showLoginMessage(message, type) {
+
+            loginMessage.className =
+                "auth-message show " + type;
+
+            loginMessage.textContent = message;
+
+        }
+
+
+
+        // =================================================
+        // 4. PROSES LOGIN
+        // =================================================
+
+        loginForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+                const email = emailInput.value.trim();
+
+                const password = passwordInput.value;
+
+                const rememberMe = rememberMeInput.checked;
+
+
+                // Validasi input
+
+                if (!email || !password) {
+
+                    showLoginMessage(
+                        "Email dan password wajib diisi.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                // Mengaktifkan loading
+
+                submitButton.disabled = true;
+
+                submitButton.textContent =
+                    "Memeriksa akun...";
+
+                let loginBerhasil = false;
+
+
+                try {
+
+                    // =====================================
+                    // A. MENGIRIM DATA LOGIN KE FASTAPI
+                    // =====================================
+
+                    const response = await fetch(
+                        `${API_BASE_URL}/auth/login`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+
+                    // =====================================
+                    // B. MEMBACA RESPONS BACKEND
+                    // =====================================
+
+                    const data = await response
+                        .json()
+                        .catch(() => ({}));
+
+
+                    // =====================================
+                    // C. MEMERIKSA RESPONS LOGIN
+                    // =====================================
+
+                    if (!response.ok) {
+
+                        let errorMessage =
+                            "Login gagal. Periksa email dan password.";
+
+                        if (Array.isArray(data.detail)) {
+
+                            errorMessage = data.detail
+                                .map(item => item.msg)
+                                .join(", ");
+
+                        } else if (
+                            typeof data.detail === "string"
+                        ) {
+
+                            errorMessage = data.detail;
+
+                        }
+
+                        throw new Error(errorMessage);
+
+                    }
+
+
+                    // =====================================
+                    // D. MEMASTIKAN TOKEN DAN USER TERSEDIA
+                    // =====================================
+
+                    if (!data.access_token || !data.user) {
+
+                        throw new Error(
+                            "Data login dari server tidak lengkap."
+                        );
+
+                    }
+
+
+                    // =====================================
+                    // E. MEMBERSIHKAN SESI SEBELUMNYA
+                    // =====================================
+
+                    localStorage.removeItem(
+                        "productlens_token"
+                    );
+
+                    localStorage.removeItem(
+                        "productlens_user"
+                    );
+
+                    sessionStorage.removeItem(
+                        "productlens_token"
+                    );
+
+                    sessionStorage.removeItem(
+                        "productlens_user"
+                    );
+
+
+                    // =====================================
+                    // F. MENYIMPAN TOKEN SESUAI REMEMBER ME
+                    // =====================================
+
+                    const storage = rememberMe
+                        ? localStorage
+                        : sessionStorage;
+
+                    storage.setItem(
+                        "productlens_token",
+                        data.access_token
+                    );
+
+                    storage.setItem(
+                        "productlens_user",
+                        JSON.stringify(data.user)
+                    );
+
+
+                    loginBerhasil = true;
+
+
+                    // =====================================
+                    // G. MENAMPILKAN PESAN BERHASIL
+                    // =====================================
+
+                    showLoginMessage(
+                        "Login berhasil! Membuka dashboard...",
+                        "success"
+                    );
+
+                    submitButton.textContent =
+                        "Login Berhasil...";
+
+
+                    // =====================================
+                    // H. MENGARAHKAN KE DASHBOARD
+                    // =====================================
+
+                    setTimeout(function() {
+
+                        window.location.href = "index.html";
+
+                    }, 1000);
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Login Error:",
+                        error
+                    );
+
+                    showLoginMessage(
+                        error.message ||
+                        "Tidak dapat terhubung ke server.",
+                        "error"
+                    );
+
+                } finally {
+
+                    // Mengaktifkan tombol kembali
+                    // jika proses login gagal.
+
+                    if (!loginBerhasil) {
+
+                        submitButton.disabled = false;
+
+                        submitButton.innerHTML =
+                            'Masuk ke Akun <span>→</span>';
+
+                    }
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

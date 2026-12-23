@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="ProductLens.AI - Asisten AI untuk mengenali produk sehari-hari melalui gambar.">
+    <title>ProductLens.AI - Smart Product Assistant</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FONT UTAMA -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        /* =========================================
+           PRODUCTLENS.AI - OFFICIAL SIDEBAR LOGO
+        ========================================= */
+
+        .brand-logo {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            overflow: hidden;
+            isolation: isolate;
+            color: #ffffff;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 12px;
+            transform-origin: center;
+            animation:
+                productLensLogoFloat 4.2s ease-in-out infinite,
+                productLensLogoGlow 4.2s ease-in-out infinite;
+            transition:
+                transform .35s ease,
+                filter .35s ease;
+        }
+
+        .brand-logo svg {
+            position: relative;
+            z-index: 2;
+            display: block;
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-logo::after {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            top: -45%;
+            left: -125%;
+            width: 60%;
+            height: 190%;
+            background: linear-gradient(
+                110deg,
+                transparent 0%,
+                rgba(255,255,255,.08) 35%,
+                rgba(255,255,255,.55) 50%,
+                rgba(255,255,255,.08) 65%,
+                transparent 100%
+            );
+            transform: rotate(18deg);
+            pointer-events: none;
+            animation: productLensLogoShine 5.8s ease-in-out infinite;
+        }
+
+        @keyframes productLensLogoFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-3px) scale(1.025);
+            }
+        }
+
+        @keyframes productLensLogoGlow {
+            0%, 100% {
+                box-shadow: 0 7px 18px rgba(37,99,235,.20);
+            }
+            50% {
+                box-shadow:
+                    0 10px 25px rgba(37,99,235,.38),
+                    0 0 12px rgba(59,130,246,.14);
+            }
+        }
+
+        @keyframes productLensLogoShine {
+            0%, 60% {
+                left: -125%;
+            }
+            80%, 100% {
+                left: 150%;
+            }
+        }
+
+        .brand:hover .brand-logo {
+            animation: productLensLogoGlow 2s ease-in-out infinite;
+            transform:
+                translateY(-2px)
+                rotate(-5deg)
+                scale(1.06);
+            filter: brightness(1.08);
+        }
+
+        /* =========================================
+           CHAT BUBBLES
+        ========================================= */
+
+        #chatMessages .message {
+            display: block;
+            width: fit-content;
+            max-width: min(85%, 680px);
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        #chatMessages .ai-message {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        #chatMessages .user-message {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        #chatMessages .message p {
+            margin: 0;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        #chatMessages .typing-indicator {
+            width: fit-content;
+            min-width: 100px;
+            max-width: 150px;
+        }
+
+        /* =========================================
+           SIDEBAR LOGOUT
+        ========================================= */
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+        }
+
+        .sidebar-logout {
+            width: 100%;
+            padding: 12px 18px 20px;
+            box-sizing: border-box;
+            border-top: 1px solid #e5e7eb;
+            flex-shrink: 0;
+        }
+
+        .logout-button {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #dc2626;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .logout-button:hover {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .logout-button:active {
+            transform: scale(0.98);
+        }
+
+        .logout-button svg {
+            flex-shrink: 0;
+        }
+
+        .logout-button:focus-visible {
+            outline: 2px solid #dc2626;
+            outline-offset: 3px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 600px) {
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-logo svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            #chatMessages .message {
+                max-width: 92%;
+            }
+        }
+
+        /* =========================================
+           ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            .brand-logo,
+            .brand-logo::after {
+                animation: none !important;
+            }
+
+            .brand:hover .brand-logo {
+                transform: none;
+            }
+        }
+
+        /* =========================================
+           TYPOGRAPHY SYSTEM
+        ========================================= */
+
+        :root {
+            --font-main: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+        }
+
+        html,
+        body,
+        body * {
+            font-family: var(--font-main) !important;
+        }
+
+        body {
+            font-weight: 500;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: var(--font-main) !important;
+        }
+
+        body h1,
+        body h2 {
+            font-weight: 800 !important;
+        }
+
+        body h3,
+        body h4,
+        body h5,
+        body h6 {
+            font-weight: 700 !important;
+        }
+
+        body p,
+        body li {
+            font-weight: 500 !important;
+        }
+
+        body strong,
+        body b {
+            font-weight: 800 !important;
+        }
+
+        .brand-information h2 {
+            font-weight: 800 !important;
+        }
+
+        .brand-information small {
+            font-weight: 700 !important;
+        }
+
+        .menu-title {
+            font-weight: 800 !important;
+        }
+
+        .sidebar nav a {
+            font-weight: 700 !important;
+        }
+
+        .sidebar-footer strong {
+            font-weight: 800 !important;
+        }
+
+        .sidebar-footer p {
+            font-weight: 500 !important;
+        }
+
+        .logout-button {
+            font-weight: 700 !important;
+        }
+
+        .top-header p {
+            font-weight: 600 !important;
+        }
+
+        .ai-status {
+            font-weight: 700 !important;
+        }
+
+        .eyebrow {
+            font-weight: 800 !important;
+        }
+
+        .welcome h1 {
+            font-weight: 800 !important;
+        }
+
+        .welcome p {
+            font-weight: 500 !important;
+        }
+
+        .hero-content h2 {
+            font-weight: 800 !important;
+        }
+
+        .hero-content p {
+            font-weight: 500 !important;
+        }
+
+        .hero-button {
+            font-weight: 800 !important;
+        }
+
+        .dashboard-stat-card p {
+            font-weight: 600 !important;
+        }
+
+        .dashboard-stat-card h2 {
+            font-weight: 800 !important;
+        }
+
+        .dashboard-stat-card small {
+            font-weight: 600 !important;
+        }
+
+        .section-heading h2 {
+            font-weight: 800 !important;
+        }
+
+        .section-heading p {
+            font-weight: 500 !important;
+        }
+
+        .text-link {
+            font-weight: 700 !important;
+        }
+
+        .recent-info strong {
+            font-weight: 800 !important;
+        }
+
+        .recent-info small {
+            font-weight: 500 !important;
+        }
+
+        .recent-status {
+            font-weight: 700 !important;
+        }
+
+        .page-heading h1 {
+            font-weight: 800 !important;
+        }
+
+        .page-heading p {
+            font-weight: 500 !important;
+        }
+
+        .upload-card h2 {
+            font-weight: 800 !important;
+        }
+
+        .upload-card p {
+            font-weight: 500 !important;
+        }
+
+        .upload-card button {
+            font-weight: 800 !important;
+        }
+
+        .preview-area p {
+            font-weight: 600 !important;
+        }
+
+        .preview-actions button {
+            font-weight: 700 !important;
+        }
+
+        .status-message {
+            font-weight: 600 !important;
+        }
+
+        .upload-tips h2 {
+            font-weight: 800 !important;
+        }
+
+        .tip-item strong {
+            font-weight: 800 !important;
+        }
+
+        .tip-item p {
+            font-weight: 500 !important;
+        }
+
+        .categories h2 {
+            font-weight: 800 !important;
+        }
+
+        .category-card h3 {
+            font-weight: 800 !important;
+        }
+
+        .category-card p {
+            font-weight: 500 !important;
+        }
+
+        .workspace-heading h1 {
+            font-weight: 800 !important;
+        }
+
+        .workspace-heading p {
+            font-weight: 500 !important;
+        }
+
+        .back-button {
+            font-weight: 700 !important;
+        }
+
+        .chat-header h3 {
+            font-weight: 800 !important;
+        }
+
+        .chat-header p {
+            font-weight: 500 !important;
+        }
+
+        .ai-avatar {
+            font-weight: 800 !important;
+        }
+
+        #chatMessages .message strong {
+            font-weight: 800 !important;
+        }
+
+        #chatMessages .message p {
+            font-weight: 500 !important;
+        }
+
+        #chatMessages .ai-message {
+            font-weight: 500 !important;
+        }
+
+        #chatMessages .user-message {
+            font-weight: 600 !important;
+        }
+
+        .typing-indicator strong {
+            font-weight: 800 !important;
+        }
+
+        .chat-input-area input {
+            font-weight: 500 !important;
+        }
+
+        .chat-input-area input::placeholder {
+            font-weight: 500 !important;
+        }
+
+        .chat-input-area button {
+            font-weight: 800 !important;
+        }
+
+        .chat-note {
+            font-weight: 500 !important;
+        }
+
+        .chat-suggestions-title {
+            font-weight: 700 !important;
+        }
+
+        .chat-suggestion-button {
+            font-weight: 600 !important;
+        }
+
+        .chat-suggestions-empty {
+            font-weight: 500 !important;
+        }
+
+        .product-panel-heading h3 {
+            font-weight: 800 !important;
+        }
+
+        .product-badge {
+            font-weight: 700 !important;
+        }
+
+        .info-label {
+            font-weight: 700 !important;
+        }
+
+        .info-value {
+            font-weight: 500 !important;
+        }
+
+        .product-information h4 {
+            font-weight: 700 !important;
+        }
+
+        .analysis-status {
+            font-weight: 600 !important;
+        }
+
+        .history-header h1 {
+            font-weight: 800 !important;
+        }
+
+        .history-header p {
+            font-weight: 500 !important;
+        }
+
+        .clear-history-button {
+            font-weight: 700 !important;
+        }
+
+        .history-stat-card p {
+            font-weight: 600 !important;
+        }
+
+        .history-stat-card h2 {
+            font-weight: 800 !important;
+        }
+
+        .history-content-header h2 {
+            font-weight: 800 !important;
+        }
+
+        .history-content-header p {
+            font-weight: 500 !important;
+        }
+
+        .history-item-info h3 {
+            font-weight: 800 !important;
+        }
+
+        .history-item-info p {
+            font-weight: 500 !important;
+        }
+
+        .history-item-actions button {
+            font-weight: 700 !important;
+        }
+
+        .history-empty h3 {
+            font-weight: 800 !important;
+        }
+
+        .history-empty p {
+            font-weight: 500 !important;
+        }
+
+        .guide-heading h1 {
+            font-weight: 800 !important;
+        }
+
+        .guide-heading p {
+            font-weight: 500 !important;
+        }
+
+        .guide-number {
+            font-weight: 800 !important;
+        }
+
+        .guide-card h3 {
+            font-weight: 800 !important;
+        }
+
+        .guide-card p {
+            font-weight: 500 !important;
+        }
+
+        .guide-technology h3 {
+            font-weight: 800 !important;
+        }
+
+        .technology-list span {
+            font-weight: 700 !important;
+        }
+
+        #mainFooter {
+            font-weight: 600 !important;
+        }
+
+        @media (max-width: 600px) {
+            .sidebar nav a {
+                font-weight: 700 !important;
+            }
+
+            #chatMessages .message strong {
+                font-weight: 800 !important;
+            }
+
+            #chatMessages .message p {
+                font-weight: 500 !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .brand-logo,
+            .brand-logo::after {
+                animation: none !important;
+            }
+
+            .brand:hover .brand-logo {
+                transform: none;
+            }
+        }
+
+        /* =========================================
+           PRODUCTLENS.AI - CAMERA FEATURE
+        ========================================= */
+
+        .camera-open-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px 20px;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .camera-open-button:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .camera-open-button:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .camera-panel {
+            margin-top: 20px;
+            padding: 16px;
+            border: 1px solid #dbe4f0;
+            border-radius: 14px;
+            background: #f8fafc;
+            text-align: left;
+        }
+
+        .camera-panel h3 {
+            margin: 0 0 8px;
+            color: #1e293b;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .camera-panel > p {
+            margin: 0 0 14px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .camera-panel video {
+            display: block;
+            width: 100%;
+            max-height: 380px;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #111827;
+        }
+
+        /* Bingkai panduan jarak di atas gambar kamera */
+
+        .camera-view {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .camera-guide {
+            position: absolute;
+            inset: 7% 14%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 10px;
+            border: 3px dashed #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 0 0 999px rgba(15, 23, 42, .35);
+            pointer-events: none;
+        }
+
+        .camera-guide span {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, .8);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        /* Peringatan saat skor keyakinan AI rendah */
+
+        #chatMessages .message.low-confidence-warning {
+            border: 1px solid #f59e0b;
+            background: #fffbeb;
+        }
+
+        #chatMessages .message.low-confidence-warning strong,
+        #chatMessages .message.low-confidence-warning p {
+            color: #92400e;
+        }
+
+        .camera-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .camera-controls button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .camera-controls button:active {
+            transform: scale(.98);
+        }
+
+        .camera-capture-button {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .camera-capture-button:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .camera-close-button {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .camera-close-button:hover {
+            background: #d1d5db;
+        }
+
+        .camera-controls button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .camera-message {
+            margin: 12px 0 0 !important;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .camera-guide {
+                inset: 5% 6%;
+                padding: 6px;
+            }
+
+            .camera-guide span {
+                padding: 4px 8px;
+                font-size: 11px;
+            }
+
+            .camera-controls {
+                flex-direction: column;
+            }
+
+            .camera-controls button {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- APP.JS MENANGANI UPLOAD, KAMERA, CHATBOT, DAN LOGOUT -->
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo" aria-label="Logo ProductLens.AI">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+
+                </svg>
+
+            </div>
+
+            <div class="brand-information">
+                <h2>ProductLens<span>.AI</span></h2>
+                <small>Smart Product Assistant</small>
+            </div>
+
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav aria-label="Navigasi utama">
+
+            <a href="#dashboardPage"
+               class="active"
+               id="dashboardLink">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="#analysisPage" id="analysisLink">
+                <span class="menu-icon">⌕</span>
+                Analisis Produk
+            </a>
+
+            <a href="#historyPage" id="historyLink">
+                <span class="menu-icon">◷</span>
+                Riwayat Analisis
+            </a>
+
+            <a href="#guidePage" id="guideLink">
+                <span class="menu-icon">ⓘ</span>
+                Panduan
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>ProductLens.AI</strong>
+            <p>
+                Asisten AI untuk mengenali berbagai
+                produk sehari-hari melalui gambar.
+            </p>
+        </div>
+
+        <!-- TOMBOL LOGOUT -->
+
+        <div class="sidebar-logout">
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                aria-label="Keluar dari akun ProductLens.AI">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+
+                </svg>
+
+                <span>Keluar</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <p id="breadcrumb">
+                ProductLens.AI / Dashboard
+            </p>
+
+            <span class="ai-status">
+                ● AI Assistant
+            </span>
+
+        </header>
+
+        <div class="content-area">
+
+            <!-- =================================
+                 1. DASHBOARD
+            ================================== -->
+
+            <div id="dashboardPage" class="page">
+
+                <div class="eyebrow">
+                    PRODUCT INTELLIGENCE PLATFORM
+                </div>
+
+                <section class="welcome">
+
+                    <h1>
+                        Kenali Produk Lebih Mudah
+                        dengan <span>AI.</span>
+                    </h1>
+
+                    <p>
+                        Unggah foto produk dan biarkan ProductLens.AI
+                        membantu mengenali informasi produk serta
+                        menjawab pertanyaan Anda melalui chatbot.
+                    </p>
+
+                </section>
+
+                <!-- HERO SECTION -->
+
+                <section class="hero-section">
+
+                    <div class="hero-content">
+
+                        <h2>
+                            Mulai Analisis Produk Pertamamu
+                        </h2>
+
+                        <p>
+                            Kenali makanan, minuman, dan berbagai
+                            produk sehari-hari hanya dengan
+                            mengunggah sebuah gambar.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="hero-button"
+                            data-goto="analysis">
+                            + Analisis Produk
+                        </button>
+
+                    </div>
+
+                    <div class="hero-decoration" aria-hidden="true">
+                        ✦
+                    </div>
+
+                </section>
+
+                <!-- STATISTIK DASHBOARD -->
+
+                <section class="dashboard-statistics">
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">▣</div>
+
+                        <div>
+                            <p>Total Analisis</p>
+                            <h2 id="totalAnalysisStat">0</h2>
+                            <small>Produk yang pernah dianalisis</small>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">✦</div>
+
+                        <div>
+                            <p>Status Sistem</p>
+                            <h2 class="system-status">AI Assistant</h2>
+                            <small>Asisten pengenalan produk</small>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon">◉</div>
+
+                        <div>
+                            <p>Fitur Utama</p>
+                            <h2>AI Chat</h2>
+                            <small>Tanya jawab informasi produk</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- AKTIVITAS TERBARU -->
+
+                <section class="recent-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Aktivitas Terbaru</h2>
+                            <p>Produk yang terakhir kamu analisis.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="text-link"
+                            data-goto="history">
+                            Lihat Semua →
+                        </button>
+
+                    </div>
+
+                    <div id="recentActivity" class="recent-activity">
+
+                        <div class="recent-empty">
+                            <div class="recent-empty-icon">📦</div>
+                            <p>Belum ada aktivitas analisis.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- =================================
+                 2. ANALISIS PRODUK / UPLOAD
+            ================================== -->
+
+            <section
+                id="analysisPage"
+                class="page"
+                hidden>
+
+                <div class="eyebrow">
+                    IMAGE RECOGNITION
+                </div>
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>Analisis Produk</h1>
+
+                        <p>
+                            Pilih gambar dari perangkat atau gunakan kamera laptop
+                            untuk mengambil foto produk yang ingin dikenali.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="upload-layout">
+
+                    <!-- AREA UPLOAD -->
+
+                    <section class="upload-card">
+
+                        <div class="upload-icon" aria-hidden="true">
+                            ↑
+                        </div>
+
+                        <h2>Unggah Gambar Produk</h2>
+
+                        <p>
+                            Pilih foto dari perangkat untuk
+                            memulai proses identifikasi produk.
+                        </p>
+
+                        <button
+                            id="chooseButton"
+                            type="button">
+                            Pilih Foto
+                        </button>
+
+                        <button
+                            id="openCameraButton"
+                            class="camera-open-button"
+                            type="button">
+                            📷 Gunakan Kamera Laptop
+                        </button>
+
+                        <input
+                            type="file"
+                            id="fileInput"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                        >
+
+                        <!-- KAMERA LAPTOP -->
+
+                        <div
+                            id="cameraPanel"
+                            class="camera-panel"
+                            hidden>
+
+                            <h3>Kamera ProductLens.AI</h3>
+
+                            <p>
+                                Arahkan kamera laptop ke produk yang ingin dianalisis.
+                            </p>
+
+                            <div class="camera-view">
+
+                                <video
+                                    id="cameraVideo"
+                                    autoplay
+                                    playsinline
+                                    muted>
+                                </video>
+
+                                <div class="camera-guide">
+                                    <span>Dekatkan produk sampai memenuhi kotak ini</span>
+                                </div>
+
+                            </div>
+
+                            <div class="camera-controls">
+
+                                <button
+                                    id="capturePhotoButton"
+                                    class="camera-capture-button"
+                                    type="button"
+                                    disabled>
+                                    📸 Ambil Foto
+                                </button>
+
+                                <button
+                                    id="closeCameraButton"
+                                    class="camera-close-button"
+                                    type="button">
+                                    Tutup Kamera
+                                </button>
+
+                            </div>
+
+                            <p
+                                id="cameraMessage"
+                                class="camera-message"
+                                role="status"
+                                aria-live="polite">
+                                Menunggu kamera dibuka.
+                            </p>
+
+                        </div>
+
+                        <p class="format">
+                            JPG, PNG, atau WEBP · Maksimal 10 MB
+                        </p>
+
+                        <!-- PREVIEW FOTO -->
+
+                        <div
+                            id="previewArea"
+                            class="preview-area"
+                            hidden>
+
+                            <img
+                                id="imagePreview"
+                                alt="Preview foto produk"
+                            >
+
+                            <p id="fileName"></p>
+
+                            <div class="preview-actions">
+
+                                <button
+                                    id="changeButton"
+                                    type="button">
+                                    Ganti Foto
+                                </button>
+
+                                <button
+                                    id="analyzeButton"
+                                    type="button">
+                                    Analisis Produk
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PESAN STATUS -->
+
+                        <p
+                            id="statusMessage"
+                            class="status-message"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+
+                    </section>
+
+                    <!-- TIPS UPLOAD -->
+
+                    <aside class="upload-tips">
+
+                        <h2>Tips Mendapatkan Hasil Terbaik</h2>
+
+                        <div class="tip-item">
+
+                            <span>◎</span>
+
+                            <div>
+                                <strong>Foto Terlihat Jelas</strong>
+                                <p>
+                                    Pastikan tulisan dan kemasan
+                                    produk dapat terlihat.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="tip-item">
+
+                            <span>☀</span>
+
+                            <div>
+                                <strong>Pencahayaan Cukup</strong>
+                                <p>
+                                    Hindari gambar yang terlalu
+                                    gelap atau terlalu terang.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="tip-item">
+
+                            <span>▣</span>
+
+                            <div>
+                                <strong>Fokus pada Satu Produk</strong>
+                                <p>
+                                    Usahakan satu produk menjadi
+                                    objek utama foto.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="tip-item">
+
+                            <span>✓</span>
+
+                            <div>
+                                <strong>Gunakan Gambar Asli</strong>
+                                <p>
+                                    Foto produk dari depan dapat
+                                    membantu proses pengenalan.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+                <!-- KATEGORI PRODUK -->
+
+                <section class="categories">
+
+                    <h2>Kategori Produk</h2>
+
+                    <p>
+                        Berbagai jenis produk yang dapat
+                        dianalisis oleh asisten AI.
+                    </p>
+
+                    <div class="category-grid">
+
+                        <div class="category-card">
+                            <h3>🍜 Makanan</h3>
+                            <p>Mi instan, snack, roti, dan makanan lainnya.</p>
+                        </div>
+
+                        <div class="category-card">
+                            <h3>🥤 Minuman</h3>
+                            <p>Susu, kopi, teh, dan minuman lainnya.</p>
+                        </div>
+
+                        <div class="category-card">
+                            <h3>🧴 Perawatan Diri</h3>
+                            <p>Sabun, sampo, dan produk perawatan tubuh.</p>
+                        </div>
+
+                        <div class="category-card">
+                            <h3>🏠 Perlengkapan Rumah</h3>
+                            <p>Detergen dan kebutuhan rumah tangga.</p>
+                        </div>
+
+                        <div class="category-card">
+                            <h3>🎧 Elektronik</h3>
+                            <p>Charger, earphone, dan aksesori elektronik.</p>
+                        </div>
+
+                        <div class="category-card">
+                            <h3>📦 Produk Lainnya</h3>
+                            <p>Berbagai produk sehari-hari lainnya.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- =================================
+                 3. AI WORKSPACE
+            ================================== -->
+
+            <section
+                id="workspace"
+                class="page workspace"
+                hidden>
+
+                <div class="eyebrow">
+                    AI PRODUCT WORKSPACE
+                </div>
+
+                <div class="workspace-heading">
+
+                    <div>
+
+                        <h1>Asisten Produk</h1>
+
+                        <p>
+                            Hasil pengenalan produk dan ruang
+                            percakapan dengan ProductLens AI.
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="backButton"
+                        class="back-button"
+                        type="button">
+                        ← Kembali
+                    </button>
+
+                </div>
+
+                <div class="workspace-layout">
+
+                    <!-- PANEL CHATBOT -->
+
+                    <section class="chat-panel">
+
+                        <div class="chat-header">
+
+                            <div class="ai-avatar">AI</div>
+
+                            <div>
+                                <h3>ProductLens AI Assistant</h3>
+                                <p>Asisten pengenalan produk</p>
+                            </div>
+
+                        </div>
+
+                        <!-- PESAN CHAT -->
+
+                        <div
+                            id="chatMessages"
+                            class="chat-messages"
+                            aria-live="polite">
+
+                            <div class="message ai-message">
+
+                                <strong>ProductLens AI</strong>
+
+                                <p>
+                                    Halo! Saya ProductLens AI.
+                                    Saya siap membantu menjelaskan
+                                    informasi produk yang sedang
+                                    kamu analisis.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- INPUT CHAT -->
+
+                        <div class="chat-input-area">
+
+                            <input
+                                type="text"
+                                id="chatInput"
+                                placeholder="Tanyakan sesuatu tentang produk..."
+                                autocomplete="off"
+                                aria-label="Pesan untuk ProductLens AI"
+                            >
+
+                            <button
+                                id="sendButton"
+                                type="button">
+                                Kirim
+                            </button>
+
+                        </div>
+
+                        <p class="chat-note">
+                            Chatbot menggunakan Ollama Qwen3 dan basis data PostgreSQL.
+                        </p>
+
+                    </section>
+
+                    <!-- PANEL INFORMASI PRODUK -->
+
+                    <aside class="product-panel">
+
+                        <div class="product-panel-heading">
+
+                            <h3>Informasi Produk</h3>
+
+                            <span class="product-badge">
+                                Hasil Analisis
+                            </span>
+
+                        </div>
+
+                        <!-- FOTO PRODUK -->
+
+                        <div class="product-image-container">
+
+                            <img
+                                id="workspaceImage"
+                                src=""
+                                alt="Foto produk yang dianalisis"
+                            >
+
+                        </div>
+
+                        <!-- INFORMASI PRODUK -->
+
+                        <div class="product-information">
+
+                            <p class="info-label">NAMA FILE</p>
+
+                            <h4 id="workspaceFileName">-</h4>
+
+                            <div class="info-divider"></div>
+
+                            <p class="info-label">NAMA PRODUK</p>
+
+                            <p
+                                id="workspaceProductName"
+                                class="info-value">
+                                Belum dianalisis
+                            </p>
+
+                            <p class="info-label">MEREK</p>
+
+                            <p
+                                id="workspaceProductBrand"
+                                class="info-value">
+                                Menunggu identifikasi AI
+                            </p>
+
+                            <p class="info-label">KATEGORI</p>
+
+                            <p
+                                id="workspaceProductCategory"
+                                class="info-value">
+                                Belum diketahui
+                            </p>
+
+                            <p class="info-label">DESKRIPSI</p>
+
+                            <p
+                                id="workspaceProductDescription"
+                                class="info-value">
+                                Informasi belum tersedia.
+                            </p>
+
+                            <p class="info-label">INFORMASI KEMASAN</p>
+
+                            <p
+                                id="workspaceProductPackaging"
+                                class="info-value">
+                                Informasi belum tersedia.
+                            </p>
+
+                            <p class="info-label">KESIMPULAN</p>
+
+                            <p
+                                id="workspaceProductConclusion"
+                                class="info-value">
+                                Menunggu hasil analisis.
+                            </p>
+
+                            <div
+                                id="analysisStatus"
+                                class="analysis-status">
+                                ● Menunggu analisis AI
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 4. RIWAYAT ANALISIS
+            ================================== -->
+
+            <section
+                id="historyPage"
+                class="page history-page"
+                hidden>
+
+                <div class="eyebrow">
+                    YOUR ACTIVITY
+                </div>
+
+                <div class="history-header">
+
+                    <div>
+
+                        <h1>Riwayat Analisis</h1>
+
+                        <p>
+                            Lihat kembali produk yang pernah
+                            kamu analisis menggunakan ProductLens.AI.
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="clearHistoryButton"
+                        class="clear-history-button"
+                        type="button">
+                        Hapus Semua
+                    </button>
+
+                </div>
+
+                <!-- STATISTIK RIWAYAT -->
+
+                <div class="history-statistics">
+
+                    <div class="history-stat-card">
+
+                        <div class="history-stat-icon">📦</div>
+
+                        <div>
+                            <p>Total Analisis</p>
+                            <h2 id="totalHistory">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="history-stat-card">
+
+                        <div class="history-stat-icon">🕒</div>
+
+                        <div>
+                            <p>Analisis Terakhir</p>
+                            <h2 id="lastAnalysis">Belum ada</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DAFTAR RIWAYAT -->
+
+                <div class="history-content">
+
+                    <div class="history-content-header">
+
+                        <div>
+                            <h2>Produk yang Dianalisis</h2>
+                            <p>
+                                Daftar hasil analisis produk
+                                yang tersimpan di database.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="historyList"
+                        class="history-list">
+
+                        <div class="history-empty">
+
+                            <div class="empty-icon">📁</div>
+
+                            <h3>Belum Ada Riwayat</h3>
+
+                            <p>
+                                Produk yang berhasil dianalisis
+                                akan muncul di halaman ini.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 5. PANDUAN
+            ================================== -->
+
+            <section
+                id="guidePage"
+                class="page guide-page"
+                hidden>
+
+                <div class="eyebrow">
+                    HOW IT WORKS
+                </div>
+
+                <div class="guide-heading">
+
+                    <h1>Panduan Penggunaan</h1>
+
+                    <p>
+                        Pelajari cara menggunakan ProductLens.AI
+                        mulai dari mengambil atau mengunggah gambar hingga
+                        bertanya kepada asisten AI.
+                    </p>
+
+                </div>
+
+                <div class="guide-grid">
+
+                    <div class="guide-card">
+
+                        <div class="guide-number">01</div>
+
+                        <h3>Unggah atau Ambil Foto Produk</h3>
+
+                        <p>
+                            Pilih gambar dari perangkat atau ambil foto
+                            langsung menggunakan kamera laptop.
+                        </p>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-number">02</div>
+
+                        <h3>AI Menganalisis Gambar</h3>
+
+                        <p>
+                            Backend Python menerima gambar dan mengenali
+                            produk menggunakan model YOLO26s.
+                        </p>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-number">03</div>
+
+                        <h3>Tampilkan Informasi Produk</h3>
+
+                        <p>
+                            Sistem menampilkan nama produk,
+                            merek, kategori, deskripsi,
+                            dan informasi kemasan.
+                        </p>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-number">04</div>
+
+                        <h3>Simpan ke Database</h3>
+
+                        <p>
+                            Informasi produk dan riwayat
+                            analisis disimpan ke PostgreSQL.
+                        </p>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-number">05</div>
+
+                        <h3>Tanya Jawab dengan AI</h3>
+
+                        <p>
+                            Ajukan pertanyaan melalui chatbot
+                            mengenai produk yang telah dianalisis.
+                        </p>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-number">06</div>
+
+                        <h3>Lihat Riwayat Analisis</h3>
+
+                        <p>
+                            Buka kembali daftar produk yang
+                            sebelumnya sudah dianalisis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-technology">
+
+                    <h3>Teknologi yang Digunakan</h3>
+
+                    <div class="technology-list">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Python FastAPI</span>
+                        <span>YOLO26s</span>
+                        <span>Ollama Qwen3</span>
+                        <span>PostgreSQL</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer id="mainFooter">
+            ProductLens.AI © 2026 ·
+            AI Product Recognition Assistant
+        </footer>
+
+    </main>
+
+</body>
+</html>

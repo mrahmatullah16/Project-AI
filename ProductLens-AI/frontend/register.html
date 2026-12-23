@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8ff">
+    <meta name="description" content="Buat akun ProductLens.AI untuk mengenali produk sehari-hari menggunakan kecerdasan buatan.">
+
+    <title>Daftar Akun - ProductLens.AI</title>
+
+    <!-- FONT UTAMA PRODUCTLENS.AI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS UTAMA AUTENTIKASI -->
+    <link rel="stylesheet" href="css/auth.css">
+
+    <!-- =================================================
+         PRODUCTLENS.AI - TYPOGRAPHY SYSTEM
+         Konsisten dengan Landing Page
+    ================================================== -->
+
+    <style>
+        :root {
+            --font-main: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Font global */
+        html,
+        body {
+            font-family: var(--font-main) !important;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body,
+        body * {
+            font-family: var(--font-main) !important;
+        }
+
+        body {
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        /* =====================================
+           BRAND PRODUCTLENS.AI
+        ===================================== */
+
+        .auth-brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.3;
+        }
+
+        .auth-brand-tagline {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+        }
+
+        .auth-brand-icon {
+            font-weight: 800;
+        }
+
+        /* =====================================
+           PANEL KIRI
+        ===================================== */
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+        }
+
+        .auth-visual-content h1 {
+            font-size: clamp(30px, 3vw, 43px);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -1.5px;
+        }
+
+        .auth-visual-content p {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.85;
+        }
+
+        .auth-benefit span {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .auth-benefit-icon {
+            font-weight: 800;
+        }
+
+        /* =====================================
+           PANEL KANAN
+        ===================================== */
+
+        .auth-back {
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .auth-heading .small-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .auth-heading h2 {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.8px;
+        }
+
+        .auth-heading p {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           FORM INPUT
+        ===================================== */
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            font-family: var(--font-main) !important;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .form-input::placeholder {
+            font-family: var(--font-main) !important;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .toggle-password {
+            font-family: var(--font-main) !important;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =====================================
+           PERSETUJUAN
+        ===================================== */
+
+        .terms-option span {
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           TOMBOL DAFTAR
+        ===================================== */
+
+        .auth-submit {
+            font-family: var(--font-main) !important;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        /* =====================================
+           PESAN DAN LINK
+        ===================================== */
+
+        .auth-message {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .auth-switch {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .auth-switch a {
+            font-weight: 800;
+        }
+
+        .auth-security-note {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .auth-visual-content h1 {
+                font-size: 29px;
+                letter-spacing: -0.8px;
+            }
+
+            .auth-visual-content p {
+                font-size: 13px;
+            }
+
+            .auth-heading h2 {
+                font-size: 25px;
+            }
+
+            .auth-heading p {
+                font-size: 12px;
+            }
+
+            .form-label {
+                font-size: 12px;
+            }
+
+            .form-input {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <div class="auth-container">
+
+            <!-- =====================================
+                 PANEL KIRI
+            ====================================== -->
+
+            <section class="auth-visual">
+
+                <a href="landing.html" class="auth-brand">
+
+                    <div class="auth-brand-icon">⌕</div>
+
+                    <div>
+                        <div class="auth-brand-name">
+                            ProductLens.AI
+                        </div>
+
+                        <div class="auth-brand-tagline">
+                            AI PRODUCT RECOGNITION
+                        </div>
+                    </div>
+
+                </a>
+
+
+                <div class="auth-visual-content">
+
+                    <span class="eyebrow">
+                        ✦ JOIN PRODUCTLENS.AI
+                    </span>
+
+                    <h1>
+                        Mulai Perjalanan
+                        Mengenal Produk
+                        dengan Lebih Cerdas.
+                    </h1>
+
+                    <p>
+                        Buat akun ProductLens.AI untuk menikmati
+                        pengalaman identifikasi produk melalui gambar,
+                        informasi berbasis AI, dan chatbot interaktif.
+                    </p>
+
+                </div>
+
+
+                <div class="auth-benefits">
+
+                    <div class="auth-benefit">
+                        <div class="auth-benefit-icon">✓</div>
+                        <span>Akses aplikasi dengan akun pribadi</span>
+                    </div>
+
+                    <div class="auth-benefit">
+                        <div class="auth-benefit-icon">✦</div>
+                        <span>Gunakan fitur asisten AI</span>
+                    </div>
+
+                    <div class="auth-benefit">
+                        <div class="auth-benefit-icon">◷</div>
+                        <span>Simpan riwayat analisis</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 PANEL KANAN
+            ====================================== -->
+
+            <section class="auth-form-panel register-panel">
+
+                <a href="landing.html" class="auth-back">
+                    <span>←</span>
+                    Kembali ke halaman utama
+                </a>
+
+
+                <div class="auth-heading">
+
+                    <span class="small-label">
+                        CREATE ACCOUNT
+                    </span>
+
+                    <h2>Buat Akun Baru</h2>
+
+                    <p>
+                        Lengkapi informasi berikut untuk mulai
+                        menggunakan ProductLens.AI.
+                    </p>
+
+                </div>
+
+
+                <!-- FORM REGISTER -->
+
+                <form class="auth-form" id="registerForm">
+
+                    <!-- NAMA LENGKAP -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="fullName">
+                            Nama Lengkap
+                        </label>
+
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="fullName"
+                            name="name"
+                            placeholder="Masukkan nama lengkap"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="email">
+                            Alamat Email
+                        </label>
+
+                        <input
+                            class="form-input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="contoh@email.com"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                class="form-input password-input"
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Minimal 8 karakter"
+                                minlength="8"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                            >
+                                Lihat
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- KONFIRMASI PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="confirmPassword">
+                            Konfirmasi Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                class="form-input password-input"
+                                type="password"
+                                id="confirmPassword"
+                                name="confirm_password"
+                                placeholder="Masukkan ulang password"
+                                minlength="8"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >
+                                Lihat
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSETUJUAN -->
+
+                    <label class="terms-option">
+
+                        <input
+                            type="checkbox"
+                            id="agreeTerms"
+                            required
+                        >
+
+                        <span>
+                            Saya menyetujui penggunaan aplikasi
+                            ProductLens.AI untuk keperluan
+                            identifikasi dan analisis produk.
+                        </span>
+
+                    </label>
+
+
+                    <!-- PESAN REGISTER -->
+
+                    <div
+                        class="auth-message"
+                        id="registerMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <!-- TOMBOL REGISTER -->
+
+                    <button type="submit" class="auth-submit">
+                        Buat Akun
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <!-- LINK LOGIN -->
+
+                <div class="auth-switch">
+                    Sudah memiliki akun?
+                    <a href="login.html">Masuk sekarang</a>
+                </div>
+
+
+                <!-- INFORMASI KEAMANAN -->
+
+                <div class="auth-security-note">
+                    <span>●</span>
+                    Pendaftaran akun ProductLens.AI
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         JAVASCRIPT REGISTER
+    ========================================= -->
+
+    <script>
+
+        const API_BASE_URL = "http://127.0.0.1:8000";
+
+        const registerForm = document.getElementById("registerForm");
+        const registerMessage = document.getElementById("registerMessage");
+
+
+        registerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            const agreeTerms = document.getElementById("agreeTerms").checked;
+
+            const submitButton = registerForm.querySelector(".auth-submit");
+
+
+            // Menampilkan pesan
+            function showMessage(message, type) {
+
+                registerMessage.className = "auth-message show " + type;
+
+                registerMessage.textContent = message;
+
+            }
+
+
+            // Memeriksa kesamaan password
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Konfirmasi password tidak sama.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // Memeriksa panjang password
+            if (password.length < 8) {
+
+                showMessage(
+                    "Password harus memiliki minimal 8 karakter.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // Memeriksa persetujuan pengguna
+            if (!agreeTerms) {
+
+                showMessage(
+                    "Silakan setujui penggunaan aplikasi terlebih dahulu.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Membuat akun...";
+
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE_URL}/auth/register`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    const detail = Array.isArray(data.detail)
+                        ? data.detail.map(item => item.msg).join(", ")
+                        : data.detail;
+
+                    throw new Error(detail || "Pendaftaran gagal.");
+
+                }
+
+
+                showMessage(
+                    "Akun berhasil dibuat! Silakan login.",
+                    "success"
+                );
+
+
+                registerForm.reset();
+
+
+                setTimeout(function() {
+
+                    window.location.href = "login.html";
+
+                }, 1200);
+
+
+            } catch (error) {
+
+                showMessage(
+                    error.message || "Tidak dapat terhubung ke server.",
+                    "error"
+                );
+
+
+            } finally {
+
+                submitButton.disabled = false;
+
+                submitButton.innerHTML = "Buat Akun <span>→</span>";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

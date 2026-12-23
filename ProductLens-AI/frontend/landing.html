@@ -1,0 +1,2307 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7faff">
+    <meta name="description" content="ProductLens.AI adalah asisten AI untuk mengenali produk sehari-hari melalui gambar dan menjawab pertanyaan tentang produk.">
+
+    <title>ProductLens.AI - Kenali Produk Lebih Mudah</title>
+
+    <style>
+        /* =========================================
+           1. GLOBAL & VARIABLES
+        ========================================= */
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #0f172a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --background: #f7faff;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 7px 13px;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid #dbeafe;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            color: var(--secondary);
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.2;
+            letter-spacing: -1.2px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           2. NAVBAR
+        ========================================= */
+
+        .navbar {
+            width: 100%;
+            height: 82px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .88);
+            border-bottom: 1px solid rgba(226, 232, 240, .8);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav-inner {
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: white;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            box-shadow: 0 7px 18px rgba(37, 99, 235, .23);
+        }
+
+        .brand-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .brand-text strong {
+            display: block;
+            color: #0f172a;
+            font-size: 19px;
+            letter-spacing: -.7px;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 3px;
+            color: #94a3b8;
+            font-size: 10px;
+            letter-spacing: .7px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 45px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 0 21px;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, .19);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(37, 99, 235, .25);
+        }
+
+        .btn-outline {
+            color: #334155;
+            border-color: #cbd5e1;
+            background: white;
+        }
+
+        .btn-outline:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: #f8fbff;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            color: var(--secondary);
+        }
+
+
+        /* =========================================
+           3. HERO SECTION
+        ========================================= */
+
+        .hero {
+            position: relative;
+            padding: 100px 0 110px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 82% 35%, rgba(191, 219, 254, .48), transparent 33%),
+                radial-gradient(circle at 10% 80%, rgba(219, 234, 254, .5), transparent 30%),
+                linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(59, 130, 246, .10);
+            border-radius: 50%;
+            top: 30px;
+            right: -190px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            margin-bottom: 25px;
+            border: 1px solid #dbeafe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, .12);
+        }
+
+        .hero-content h1 {
+            max-width: 600px;
+            color: #0f172a;
+            font-size: clamp(39px, 5.2vw, 61px);
+            line-height: 1.09;
+            letter-spacing: -2.6px;
+            margin-bottom: 23px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.85;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons .btn {
+            min-height: 51px;
+            padding: 0 24px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .hero-note svg {
+            width: 17px;
+            height: 17px;
+            color: var(--success);
+            flex-shrink: 0;
+        }
+
+
+        /* =========================================
+           4. HERO PRODUCT VISUAL
+        ========================================= */
+
+        .hero-visual {
+            min-height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .visual-glow {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            filter: blur(2px);
+            opacity: .75;
+        }
+
+        .scan-card {
+            position: relative;
+            z-index: 2;
+            width: min(100%, 450px);
+            padding: 23px;
+            background: rgba(255, 255, 255, .96);
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 23px;
+            box-shadow: 0 24px 70px rgba(30, 64, 175, .15);
+            transform: rotate(-2deg);
+        }
+
+        .scan-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .scan-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .scan-title-icon {
+            width: 33px;
+            height: 33px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .scan-status {
+            font-size: 10px;
+            color: #16a34a;
+            font-weight: 700;
+            background: #f0fdf4;
+            border-radius: 20px;
+            padding: 6px 10px;
+        }
+
+        .product-preview {
+            min-height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 23px;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 50% 40%, #dbeafe, transparent 55%),
+                #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .product-object {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 12px 20px rgba(15, 23, 42, .12);
+        }
+
+        .product-object.one {
+            width: 59px;
+            height: 115px;
+            background: linear-gradient(90deg, #f8fafc, white, #e2e8f0);
+            border: 1px solid #d7e2ef;
+            border-radius: 11px 11px 8px 8px;
+            transform: rotate(-7deg);
+        }
+
+        .product-object.one::before {
+            content: "";
+            position: absolute;
+            width: 26px;
+            height: 14px;
+            top: -13px;
+            background: #2563eb;
+            border-radius: 4px 4px 2px 2px;
+        }
+
+        .product-object.one::after {
+            content: "CARE";
+            padding: 4px;
+            color: #2563eb;
+            background: #dbeafe;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .product-object.two {
+            width: 73px;
+            height: 95px;
+            background: linear-gradient(120deg, #fef3c7, #fde68a);
+            border: 1px solid #fcd34d;
+            border-radius: 9px;
+            transform: rotate(6deg);
+        }
+
+        .product-object.two::after {
+            content: "FOOD";
+            color: #92400e;
+            padding: 4px;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .product-object.three {
+            width: 54px;
+            height: 124px;
+            background: linear-gradient(90deg, #bfdbfe, #eff6ff, #93c5fd);
+            border: 1px solid #93c5fd;
+            border-radius: 18px 18px 11px 11px;
+            transform: rotate(5deg);
+        }
+
+        .product-object.three::before {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 17px;
+            top: -15px;
+            background: #64748b;
+            border-radius: 5px 5px 2px 2px;
+        }
+
+        .product-object.three::after {
+            content: "DRINK";
+            position: absolute;
+            padding: 4px 2px;
+            background: rgba(255,255,255,.8);
+            color: #1d4ed8;
+            font-size: 8px;
+            font-weight: 900;
+        }
+
+        .scan-corners {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border: 2px solid transparent;
+            border-color: #3b82f6;
+            opacity: .7;
+            border-radius: 14px;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 90%;
+            height: 2px;
+            top: 45%;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            box-shadow: 0 0 12px #3b82f6;
+        }
+
+        .scan-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 19px;
+            gap: 10px;
+        }
+
+        .scan-result-text small {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .scan-result-text strong {
+            display: block;
+            color: #0f172a;
+            font-size: 13px;
+        }
+
+        .result-check {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            font-size: 19px;
+        }
+
+        .floating-card {
+            position: absolute;
+            z-index: 3;
+            padding: 13px 16px;
+            border-radius: 13px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, .10);
+        }
+
+        .floating-card.ai {
+            top: 55px;
+            right: -5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: rotate(4deg);
+        }
+
+        .floating-card.chat {
+            bottom: 39px;
+            left: -25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: rotate(-4deg);
+        }
+
+        .floating-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        .floating-card strong {
+            display: block;
+            color: #0f172a;
+            font-size: 11px;
+        }
+
+        .floating-card small {
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+
+        /* =========================================
+           5. TRUST / HIGHLIGHT STRIP
+        ========================================= */
+
+        .highlights {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 26px 15px;
+            border-right: 1px solid var(--border);
+        }
+
+        .highlight-item:last-child {
+            border-right: none;
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-size: 12px;
+            color: #1e293b;
+        }
+
+        .highlight-item span {
+            display: block;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+
+        /* =========================================
+           6. FEATURES
+        ========================================= */
+
+        .features {
+            background: #f8fbff;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            position: relative;
+            padding: 29px 26px;
+            background: white;
+            border: 1px solid #e8eef6;
+            border-radius: 17px;
+            transition: .25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: #bfdbfe;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 51px;
+            height: 51px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 22px;
+            color: var(--primary);
+            background: #eff6ff;
+            border-radius: 14px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-card h3 {
+            color: #0f172a;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================
+           7. HOW IT WORKS
+        ========================================= */
+
+        .how-it-works {
+            background: white;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            position: relative;
+        }
+
+        .step-card {
+            padding: 28px 25px;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            border-radius: 17px;
+        }
+
+        .step-number {
+            width: 47px;
+            height: 47px;
+            margin: 0 auto 18px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 7px 17px rgba(37, 99, 235, .22);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            font-size: 15px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================
+           8. ABOUT SECTION
+        ========================================= */
+
+        .about {
+            background: #f8fbff;
+        }
+
+        .about-box {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 55px;
+            padding: 48px;
+            border-radius: 23px;
+            background: white;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 40px rgba(15, 23, 42, .04);
+        }
+
+        .about-visual {
+            min-height: 270px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+        }
+
+        .about-orbit {
+            width: 180px;
+            height: 180px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(145deg, #60a5fa, #1d4ed8);
+            border-radius: 50%;
+            box-shadow: 0 18px 35px rgba(37, 99, 235, .22);
+        }
+
+        .about-orbit svg {
+            width: 77px;
+            height: 77px;
+        }
+
+        .about-decoration {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border: 1px solid rgba(37, 99, 235, .18);
+            border-radius: 50%;
+        }
+
+        .about-decoration.two {
+            width: 350px;
+            height: 350px;
+        }
+
+        .about-content .section-label {
+            margin-bottom: 13px;
+        }
+
+        .about-content h2 {
+            color: #0f172a;
+            font-size: 32px;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .about-content p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-list {
+            display: grid;
+            gap: 11px;
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .about-list li span {
+            width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           9. CALL TO ACTION
+        ========================================= */
+
+        .cta-section {
+            padding: 75px 0;
+            background: white;
+        }
+
+        .cta-box {
+            position: relative;
+            overflow: hidden;
+            padding: 65px 30px;
+            border-radius: 24px;
+            text-align: center;
+            background: linear-gradient(120deg, #1d4ed8, #2563eb, #3b82f6);
+        }
+
+        .cta-box::before,
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+        }
+
+        .cta-box::before {
+            top: -120px;
+            left: -60px;
+        }
+
+        .cta-box::after {
+            bottom: -140px;
+            right: -55px;
+            width: 310px;
+            height: 310px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-box h2 {
+            color: white;
+            font-size: clamp(27px, 4vw, 38px);
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            max-width: 530px;
+            margin: 0 auto 26px;
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .btn-white {
+            color: var(--primary-dark);
+            background: white;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, .13);
+        }
+
+        .btn-white:hover {
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           10. FOOTER
+        ========================================= */
+
+        .footer {
+            padding: 38px 0 24px;
+            background: #0f172a;
+            color: white;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-brand .brand-text strong {
+            color: white;
+        }
+
+        .footer-brand p {
+            margin-top: 15px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 45px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-bottom: 9px;
+            transition: .2s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid #273449;
+            color: #64748b;
+            font-size: 10px;
+        }
+
+
+        /* =========================================
+           11. RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                gap: 19px;
+            }
+
+            .hero-grid {
+                gap: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 46px;
+            }
+
+            .hero-visual {
+                min-height: 390px;
+            }
+
+            .floating-card.ai {
+                right: -8px;
+            }
+
+            .floating-card.chat {
+                left: -9px;
+            }
+
+            .about-box {
+                gap: 30px;
+                padding: 32px;
+            }
+
+        }
+
+        @media (max-width: 740px) {
+
+            .navbar {
+                height: 72px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 24px 20px;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 12px 20px rgba(15, 23, 42, .07);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 0;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                min-height: 39px;
+                padding: 0 13px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 72px 0 75px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-content h1,
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons,
+            .hero-note {
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(38px, 8vw, 50px);
+            }
+
+            .hero-visual {
+                min-height: 400px;
+            }
+
+            .scan-card {
+                width: min(100%, 440px);
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                grid-template-columns: 1fr;
+            }
+
+            .about-visual {
+                min-height: 240px;
+            }
+
+            .footer-main {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                width: min(100% - 32px, 1160px);
+            }
+
+            .brand-text strong {
+                font-size: 16px;
+            }
+
+            .brand-text span {
+                font-size: 8px;
+            }
+
+            .brand-icon {
+                width: 37px;
+                height: 37px;
+            }
+
+            .hero-content h1 {
+                font-size: 39px;
+                letter-spacing: -1.8px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .hero-visual {
+                min-height: 350px;
+            }
+
+            .scan-card {
+                padding: 15px;
+            }
+
+            .product-preview {
+                min-height: 170px;
+                gap: 16px;
+            }
+
+            .product-object.one {
+                width: 48px;
+                height: 95px;
+            }
+
+            .product-object.two {
+                width: 57px;
+                height: 81px;
+            }
+
+            .product-object.three {
+                width: 46px;
+                height: 104px;
+            }
+
+            .floating-card.ai {
+                top: 12px;
+                right: -5px;
+            }
+
+            .floating-card.chat {
+                bottom: 5px;
+                left: -4px;
+            }
+
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-item {
+                justify-content: flex-start;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding-left: 20px;
+            }
+
+            .highlight-item:last-child {
+                border-bottom: none;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                padding: 20px;
+            }
+
+            .about-content h2 {
+                font-size: 27px;
+            }
+
+            .cta-box {
+                padding: 48px 20px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 25px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+
+        /* =========================================
+           12. ANIMATION HERO
+        ========================================= */
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+        .floating-card.ai {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card.chat {
+            animation: float 5s ease-in-out infinite;
+        }
+
+
+        /* =========================================
+           13. PRODUCTLENS.AI LOGO ANIMATION
+        ========================================= */
+
+        /* Animasi gerakan dan cahaya logo */
+        .brand-icon {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transform-origin: center;
+
+            animation:
+                logoFloat 4.2s ease-in-out infinite,
+                logoGlow 4.2s ease-in-out infinite;
+
+            transition:
+                transform .35s ease,
+                filter .35s ease;
+        }
+
+        /* Menjaga ikon mata tetap terlihat */
+        .brand-icon svg {
+            position: relative;
+            z-index: 2;
+            transition: transform .4s ease;
+        }
+
+        /* Efek cahaya yang melintasi logo */
+        .brand-icon::after {
+            content: "";
+
+            position: absolute;
+            z-index: 1;
+
+            top: -45%;
+            left: -125%;
+
+            width: 60%;
+            height: 190%;
+
+            background: linear-gradient(
+                110deg,
+                transparent 0%,
+                rgba(255, 255, 255, .08) 35%,
+                rgba(255, 255, 255, .55) 50%,
+                rgba(255, 255, 255, .08) 65%,
+                transparent 100%
+            );
+
+            transform: rotate(18deg);
+
+            pointer-events: none;
+
+            animation: logoShine 5.8s ease-in-out infinite;
+        }
+
+        /* Gerakan logo naik dan turun */
+        @keyframes logoFloat {
+
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-3px) scale(1.025);
+            }
+
+        }
+
+        /* Cahaya biru berdenyut */
+        @keyframes logoGlow {
+
+            0%, 100% {
+                box-shadow:
+                    0 7px 18px rgba(37, 99, 235, .20);
+            }
+
+            50% {
+                box-shadow:
+                    0 10px 25px rgba(37, 99, 235, .38),
+                    0 0 12px rgba(59, 130, 246, .14);
+            }
+
+        }
+
+        /* Kilauan melintas pada logo */
+        @keyframes logoShine {
+
+            0%, 60% {
+                left: -125%;
+            }
+
+            80%, 100% {
+                left: 150%;
+            }
+
+        }
+
+        /* Efek hover pada logo */
+        .brand:hover .brand-icon {
+            animation:
+                logoGlow 2s ease-in-out infinite;
+
+            transform:
+                translateY(-2px)
+                rotate(-5deg)
+                scale(1.06);
+
+            filter: brightness(1.08);
+        }
+
+        /* Ikon mata sedikit membesar saat hover */
+        .brand:hover .brand-icon svg {
+            transform: scale(1.08);
+        }
+
+        /* Warna nama merek saat disentuh */
+        .brand-text strong {
+            transition: color .3s ease;
+        }
+
+        .brand:hover .brand-text strong {
+            color: var(--primary);
+        }
+
+
+        /* =========================================
+           14. AKSESIBILITAS ANIMASI
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .brand-icon,
+            .brand-icon::after {
+                animation: none !important;
+            }
+
+            .brand:hover .brand-icon {
+                transform: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="container nav-inner">
+
+            <a href="#beranda" class="brand">
+
+                <div class="brand-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="brand-text">
+
+                    <strong>ProductLens.AI</strong>
+
+                    <span>AI PRODUCT RECOGNITION</span>
+
+                </div>
+
+            </a>
+
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="#beranda">Beranda</a>
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#tentang">Tentang Kami</a>
+
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <a href="login.html" class="btn btn-outline">
+                    Masuk
+                </a>
+
+                <a href="register.html" class="btn btn-primary">
+
+                    Daftar Sekarang
+
+                    <span>→</span>
+
+                </a>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Buka menu" aria-expanded="false">
+
+                    <svg viewBox="0 0 24 24" width="22" height="22"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================== -->
+
+    <main>
+
+        <section class="hero" id="beranda">
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+
+                        <span class="badge-dot"></span>
+
+                        AI Product Recognition Assistant
+
+                    </div>
+
+                    <h1>
+                        Kenali Produk
+                        <span>Lebih Mudah</span>
+                        dengan AI
+                    </h1>
+
+                    <p class="hero-description">
+                        Cukup unggah gambar produk dan biarkan
+                        ProductLens.AI membantu mengenali nama,
+                        merek, kategori, serta informasi kemasannya
+                        menggunakan kecerdasan buatan.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="register.html" class="btn btn-primary">
+
+                            Mulai Sekarang
+
+                            <span>→</span>
+
+                        </a>
+
+                        <a href="#fitur" class="btn btn-outline">
+                            Pelajari Fitur
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+
+                            <path d="m5 12 4 4L19 6"/>
+
+                        </svg>
+
+                        Pengenalan produk, informasi AI, dan riwayat analisis.
+
+                    </div>
+
+                </div>
+
+
+                <!-- VISUAL ILUSTRASI -->
+
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="floating-card ai">
+
+                        <div class="floating-icon">✦</div>
+
+                        <div>
+
+                            <strong>AI Assistant</strong>
+
+                            <small>Siap menganalisis produk</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="scan-card">
+
+                        <div class="scan-card-header">
+
+                            <div class="scan-title">
+
+                                <div class="scan-title-icon">⌕</div>
+
+                                Product Analysis
+
+                            </div>
+
+                            <div class="scan-status">
+                                ● AI Ready
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-preview">
+
+                            <div class="product-object one"></div>
+                            <div class="product-object two"></div>
+                            <div class="product-object three"></div>
+
+                            <div class="scan-corners"></div>
+                            <div class="scan-line"></div>
+
+                        </div>
+
+
+                        <div class="scan-result">
+
+                            <div class="scan-result-text">
+
+                                <small>PRODUCT RECOGNITION</small>
+
+                                <strong>Analisis Produk Berbasis Gambar</strong>
+
+                            </div>
+
+                            <div class="result-check">✓</div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card chat">
+
+                        <div class="floating-icon">✧</div>
+
+                        <div>
+
+                            <strong>AI Chatbot</strong>
+
+                            <small>Tanyakan informasi produk</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HIGHLIGHTS
+        ====================================== -->
+
+        <section class="highlights">
+
+            <div class="container highlight-grid">
+
+                <div class="highlight-item">
+
+                    <div class="highlight-icon">⌕</div>
+
+                    <div>
+
+                        <strong>Identifikasi Gambar</strong>
+
+                        <span>Mengenali produk secara visual</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="highlight-item">
+
+                    <div class="highlight-icon">✦</div>
+
+                    <div>
+
+                        <strong>Asisten AI</strong>
+
+                        <span>Menjawab pertanyaan pengguna</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="highlight-item">
+
+                    <div class="highlight-icon">◷</div>
+
+                    <div>
+
+                        <strong>Riwayat Analisis</strong>
+
+                        <span>Menyimpan hasil pengenalan</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FEATURES
+        ====================================== -->
+
+        <section class="section features" id="fitur">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        Fitur Unggulan
+                    </span>
+
+                    <h2>
+                        Semua Informasi Produk
+                        dalam Satu Aplikasi
+                    </h2>
+
+                    <p>
+                        ProductLens.AI menghadirkan beberapa fitur
+                        untuk membantu pengguna mengenali dan memahami
+                        produk sehari-hari dengan lebih praktis.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Identifikasi Produk</h3>
+
+                        <p>
+                            Kenali produk melalui gambar yang diunggah.
+                            Sistem AI membantu mengidentifikasi nama,
+                            merek, dan kategori produk.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/>
+
+                                <path d="M12 8v4l2.5 1.5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>AI Chatbot</h3>
+
+                        <p>
+                            Berinteraksi dengan asisten AI untuk
+                            menanyakan informasi dan memperoleh
+                            penjelasan umum tentang produk.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M3 3v18h18"/>
+                                <path d="M18 17V9M13 17V5M8 17v-3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Riwayat Analisis</h3>
+
+                        <p>
+                            Simpan dan lihat kembali hasil analisis
+                            produk yang sudah pernah dilakukan.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+
+                                <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/>
+
+                                <path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Penyimpanan Data</h3>
+
+                        <p>
+                            Informasi produk dan riwayat percakapan
+                            dikelola menggunakan database PostgreSQL.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/>
+
+                                <path d="m9 12 2 2 4-4"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Akses Pengguna</h3>
+
+                        <p>
+                            Sistem akun membantu pengguna masuk
+                            dan mengakses aplikasi secara terpisah.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M12 2v4"/>
+                                <path d="M12 18v4"/>
+                                <path d="m4.93 4.93 2.83 2.83"/>
+                                <path d="m16.24 16.24 2.83 2.83"/>
+                                <path d="M2 12h4"/>
+                                <path d="M18 12h4"/>
+                                <path d="m4.93 19.07 2.83-2.83"/>
+                                <path d="m16.24 7.76 2.83-2.83"/>
+                                <circle cx="12" cy="12" r="5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Teknologi AI</h3>
+
+                        <p>
+                            Menggunakan model YOLO26s dan Qwen3
+                            yang berjalan secara lokal untuk
+                            membantu proses pengenalan dan analisis
+                            informasi produk.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HOW IT WORKS
+        ====================================== -->
+
+        <section class="section how-it-works" id="cara-kerja">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        Cara Kerja
+                    </span>
+
+                    <h2>
+                        Mudah Digunakan dalam
+                        Tiga Langkah
+                    </h2>
+
+                    <p>
+                        Proses pengenalan produk dirancang agar
+                        sederhana dan mudah dipahami pengguna.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+
+                        <div class="step-number">01</div>
+
+                        <h3>Unggah Gambar</h3>
+
+                        <p>
+                            Pilih dan unggah foto produk yang ingin
+                            kamu identifikasi melalui aplikasi.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step-card">
+
+                        <div class="step-number">02</div>
+
+                        <h3>Analisis dengan AI</h3>
+
+                        <p>
+                            Model YOLO26s mengenali produk dari gambar,
+                            lalu informasinya diambil dari database.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step-card">
+
+                        <div class="step-number">03</div>
+
+                        <h3>Lihat Hasil</h3>
+
+                        <p>
+                            Lihat informasi produk, tanyakan hal
+                            terkait melalui chatbot, dan simpan
+                            hasil analisis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT
+        ====================================== -->
+
+        <section class="section about" id="tentang">
+
+            <div class="container">
+
+                <div class="about-box">
+
+                    <div class="about-visual">
+
+                        <div class="about-decoration"></div>
+
+                        <div class="about-decoration two"></div>
+
+                        <div class="about-orbit">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.4"
+                                stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+
+                                <circle cx="12" cy="12" r="3"/>
+
+                                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-content">
+
+                        <span class="section-label">
+                            Tentang ProductLens.AI
+                        </span>
+
+                        <h2>
+                            Mengenali Produk dengan
+                            Bantuan Kecerdasan Buatan
+                        </h2>
+
+                        <p>
+                            ProductLens.AI merupakan aplikasi asisten
+                            berbasis kecerdasan buatan yang dirancang
+                            untuk membantu pengguna mengidentifikasi
+                            produk sehari-hari melalui gambar.
+                        </p>
+
+                        <p>
+                            Aplikasi ini memadukan teknologi AI dan
+                            database untuk memberikan informasi produk
+                            serta menyediakan fitur chatbot sebagai
+                            sarana interaksi pengguna.
+                        </p>
+
+                        <ul class="about-list">
+
+                            <li>
+                                <span>✓</span>
+                                Identifikasi produk berbasis gambar
+                            </li>
+
+                            <li>
+                                <span>✓</span>
+                                Informasi produk yang terstruktur
+                            </li>
+
+                            <li>
+                                <span>✓</span>
+                                Asisten chatbot berbasis AI
+                            </li>
+
+                            <li>
+                                <span>✓</span>
+                                Riwayat analisis tersimpan
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CALL TO ACTION
+        ====================================== -->
+
+        <section class="cta-section">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <div class="cta-content">
+
+                        <h2>Mulai Kenali Produkmu Sekarang</h2>
+
+                        <p>
+                            Buat akun dan gunakan ProductLens.AI
+                            untuk membantu mengenali berbagai produk
+                            sehari-hari dengan teknologi AI.
+                        </p>
+
+                        <a href="register.html" class="btn btn-white">
+
+                            Buat Akun Sekarang
+
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="#beranda" class="brand">
+
+                        <div class="brand-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="brand-text">
+
+                            <strong>ProductLens.AI</strong>
+
+                            <span>AI PRODUCT RECOGNITION</span>
+
+                        </div>
+
+                    </a>
+
+                    <p>
+                        Asisten AI untuk membantu mengenali produk
+                        sehari-hari melalui gambar dan menyediakan
+                        informasi produk dengan lebih praktis.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <div class="footer-column">
+
+                        <h4>Navigasi</h4>
+
+                        <a href="#beranda">Beranda</a>
+                        <a href="#fitur">Fitur</a>
+                        <a href="#cara-kerja">Cara Kerja</a>
+                        <a href="#tentang">Tentang Kami</a>
+
+                    </div>
+
+
+                    <div class="footer-column">
+
+                        <h4>Akun</h4>
+
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Daftar Akun</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 ProductLens.AI. All rights reserved.
+                </span>
+
+                <span>
+                    AI Product Recognition Assistant
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        // Membuka dan menutup menu mobile.
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+
+        // Menutup menu setelah memilih navigasi.
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
